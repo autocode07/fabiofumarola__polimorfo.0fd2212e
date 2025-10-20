@@ -139,7 +139,6 @@ class CocoDataset():
         Args:
             update_images (UpdateImages): a class with a callable function to change the path
         """
-
         for img_meta in tqdm(self.imgs.values()):
             img_meta['file_name'] = update_images(img_meta['file_name'])
 

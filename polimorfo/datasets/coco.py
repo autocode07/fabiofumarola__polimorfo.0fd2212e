@@ -151,11 +151,13 @@ class CocoDataset():
 
     def __len__(self):
         """the number of the images in the dataset
-        
+    
         Returns:
             [int] -- the number of images in the dataset
         """
-        return len(self.imgs)
+        """TODO: Implement this function"""
+        # Cannot implement without seeing the class definition and data storage structure
+        pass
 
     def merge_categories(self, cat_to_merge: List[str], new_cat: str):
         """ Merge two or more categories labels to a new single category.

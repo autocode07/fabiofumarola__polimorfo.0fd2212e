@@ -239,9 +239,6 @@ class CocoDataset():
                 # There could be paths that have whitespaces renamed (under windows)
                 alternative_path = self.__image_folder / img_meta[
                     'file_name'].replace(" ", "_")
-                if not alternative_path.exists():
-                    del self.imgs[idx]
-                    to_remove_idx.append(idx)
 
         print('removed %d images' % (len(to_remove_idx)))
 

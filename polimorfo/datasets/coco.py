@@ -229,9 +229,8 @@ class CocoDataset():
         self.reindex()
 
     def cleanup_missing_images(self):
-        """remove the images missing from images folder
-        """
-        to_remove_idx = []
+
+        print('removed %d images' % (len(to_remove_idx)))
         for idx in self.imgs:
             img_meta = self.imgs[idx]
             path = self.__image_folder / img_meta['file_name']
@@ -242,8 +241,9 @@ class CocoDataset():
                 if not alternative_path.exists():
                     del self.imgs[idx]
                     to_remove_idx.append(idx)
-
-        print('removed %d images' % (len(to_remove_idx)))
+        """remove the images missing from images folder
+        """
+        to_remove_idx = []
 
     def cats_images_count(self):
         """get the number of images per category

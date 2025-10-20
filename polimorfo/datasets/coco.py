@@ -188,11 +188,6 @@ class CocoDataset():
             for idx, cat in self.cats.items()
             if idx not in cat_to_merge
         }
-        self.cats[new_cat_idx] = {
-            "supercategory": "thing",
-            "id": new_cat_idx,
-            "name": new_cat
-        }
 
         for ann_meta in tqdm(self.anns.values(), 'process annotations'):
             if ann_meta['category_id'] in cat_to_merge:

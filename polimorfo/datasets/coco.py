@@ -12,12 +12,12 @@ from typing import Any, List
 log = logging.getLogger(__name__)
 
 
-class UpdateImage():
+class UpdateImage:
     """class used to pass a function to change the file_name path
     """
 
     def __call__(self, in_path: str) -> str:
-        pass
+        return in_path
 
 
 class CocoDataset():

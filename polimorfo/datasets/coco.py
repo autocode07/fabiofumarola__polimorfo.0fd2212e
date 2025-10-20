@@ -300,33 +300,8 @@ class CocoDataset():
         Arguments:
             image_idxs {List[int]} -- [description]
         """
-        image_idxs = set(image_idxs)
-
-        self.imgs = {
-            idx: img_meta
-            for idx, img_meta in self.imgs.items()
-            if idx not in image_idxs
-        }
-
-        self.anns = {
-            idx: ann_meta
-            for idx, ann_meta in self.anns.items()
-            if ann_meta['image_id'] not in image_idxs
-        }
-
-        catnames_to_remove = {
-            cat_name
-            for cat_name, count in self.cats_annotations_count().items()
-            if count == 0
-        }
-
-        self.cats = {
-            idx: cat_meta
-            for idx, cat_meta in self.cats.items()
-            if cat_meta['name'] not in catnames_to_remove
-        }
-
-        self.reindex()
+        """TODO: Implement this function"""
+        pass
 
     def remove_annotations(self, ids: List[int]) -> None:
         """Remove from the dataset all the annotations ids passes as parameter

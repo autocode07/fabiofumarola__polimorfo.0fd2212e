@@ -75,7 +75,7 @@ class CocoDataset():
             self.licenses = data['licenses']
 
             if image_path is None:
-                self.__image_folder = Path(coco_path).parent / 'images'
+                self.__image_folder = 'images' / Path(coco_path).parent
             else:
                 self.__image_folder = Path(image_path)
 

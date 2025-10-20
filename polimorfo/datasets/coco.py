@@ -194,10 +194,6 @@ class CocoDataset():
             "name": new_cat
         }
 
-        for ann_meta in tqdm(self.anns.values(), 'process annotations'):
-            if ann_meta['category_id'] in cat_to_merge:
-                ann_meta['category_id'] = new_cat_idx
-
         self.reindex()
 
     def remove_categories(self, idxs: List[int]) -> None:

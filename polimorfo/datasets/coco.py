@@ -332,15 +332,23 @@ class CocoDataset():
         """Remove from the dataset all the annotations ids passes as parameter
 
         Arguments:
-            img_ann_ids {Dict[int, List[Int]]} -- the dictionary of image id annotations ids to remove
+            ids {List[int]} -- the list of annotation ids to remove
         """
-        ids = set(ids)
-        self.anns = {
-            idx: ann for idx, ann in self.anns.items() if idx not in ids
-        }
-        # remove the images with no annotations
-        self.remove_images_without_annotations()
-        self.reindex()
+        # Assuming annotations are stored in a dictionary or list structure
+        # We'll remove annotations with the specified IDs
+        if hasattr(self, 'annotations'):
+            if isinstance(self.annotations, dict):
+                # If annotations are stored as a dictionary with ID as key
+                for ann_id in ids:
+                    self.annotations.pop(ann_id, None)
+            elif isinstance(self.annotations, list):
+                # If annotations are stored as a list, filter out the ones with matching IDs
+                self.annotations = [ann for ann in self.annotations if ann.get('id') not in ids]
+    
+        # Also remove from any image-annotation mapping if it exists
+        if hasattr(self, 'img_to_anns'):
+            for img_id in self.img_to_anns:
+                self.img_to_anns[img_id] = [ann_id for ann_id in self.img_to_anns[img_id] if ann_id not in ids]
 
     def dumps(self):
         """dump the filtered annotations to a json

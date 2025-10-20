@@ -264,13 +264,13 @@ class CocoDataset():
         Returns:
             list -- a list of tuples (category_name, number of annotations)
         """
-        cat_anns_dict = defaultdict(set)
+        cat_ann_count = defaultdict(int)
         for ann_meta in self.anns.values():
-            cat_anns_dict[ann_meta['category_id']].add(ann_meta['id'])
-
+            cat_ann_count[ann_meta['category_id']] += 1
+    
         return {
-            self.cats[idx]['name']: len(anns)
-            for idx, anns in cat_anns_dict.items()
+            self.cats[idx]['name']: count
+            for idx, count in cat_ann_count.items()
         }
 
     def keep_categories(self, ids: List[int]):

@@ -388,7 +388,7 @@ class CocoDataset():
             channels['blue'] / sample
         ]
 
-    def add_category(self, name: str, supercategory: str) -> int:
+    def add_category(self, name: str, supercategory: str) ->int:
         """add a new category to the dataset
 
         Args:
